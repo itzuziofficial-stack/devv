@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Special</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #8a1c3a;
+        }
+
+        /* Page container */
+        .page {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* Hearts and balloons */
+        .heart, .balloon {
+            position: absolute;
+            z-index: -1;
+        }
+
+        .heart {
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon {
+            width: 50px;
+            height: 70px;
+            background: #ff4d6d;
+            border-radius: 50%;
+            position: absolute;
+            animation: floatUp 8s linear infinite;
+        }
+
+        .balloon:before {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: #fff;
+            top: 70px;
+            left: 24px;
+        }
+
+        .balloon:nth-child(2n) {
+            background: #ff8fab;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(3n) {
+            background: #ffb3c6;
+            animation-delay: 2s;
+        }
+
+        /* Cursor sparkles */
+        .cursor-sparkle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 20px;
+            z-index: 9999;
+            opacity: 0.8;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Page 1: Valentine Greeting */
+        .valentine-text {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #ffccd5;
+            animation: pulse 2s infinite;
+        }
+
+        .valentine-emoji {
+            font-size: 4rem;
+            margin: 0 15px;
+        }
+
+        .next-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Page 2: Tic Tac Toe */
+        .game-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #800f2f;
+            text-shadow: 2px 2px 0 #ffccd5;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(128, 15, 47, 0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 10px;
+            margin: 0 auto 30px;
+            max-width: 300px;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background: #fff0f3;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            color: #ff4d6d;
+            transition: all 0.3s;
+            border: 3px solid #ffccd5;
+        }
+
+        .cell:hover {
+            background: #ffccd5;
+            transform: scale(1.05);
+        }
+
+        .cell.x {
+            color: #800f2f;
+        }
+
+        .cell.o {
+            color: #ff4d6d;
+        }
+
+        .game-info {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            min-height: 40px;
+            color: #800f2f;
+        }
+
+        .reset-btn {
+            background: #800f2f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(128, 15, 47, 0.4);
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #a4133c;
+            transform: translateY(-3px);
+        }
+
+        /* Page 3: Love Letter */
+        .letter-container {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #c9184a;
+            position: relative;
+            margin: 0 auto 50px;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(128, 15, 47, 0.3);
+            transition: transform 0.5s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope:before, .envelope:after {
+            content: '';
+            position: absolute;
+            background: #ff4d6d;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .envelope:before {
+            border-width: 100px 150px 0 150px;
+            border-color: #ff4d6d transparent transparent transparent;
+            top: 0;
+            left: 0;
+        }
+
+        .envelope:after {
+            border-width: 0 150px 100px 150px;
+            border-color: transparent transparent #ff4d6d transparent;
+            bottom: 0;
+            left: 0;
+        }
+
+        .letter {
+            background: #fff;
+            width: 280px;
+            min-height: 180px;
+            padding: 25px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 10;
+            overflow-y: auto;
+            max-height: 70vh;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .letter.active {
+            display: block;
+            animation: unfold 1s forwards;
+        }
+
+        .letter-content {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .letter-signature {
+            margin-top: 20px;
+            text-align: right;
+            font-style: italic;
+            color: #c9184a;
+        }
+
+        /* Page 4: Final Question */
+        .question-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(128, 15, 47, 0.2);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .question-text {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #800f2f;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .yes-btn, .no-btn {
+            padding: 20px 60px;
+            font-size: 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            background: #c9184a;
+            transform: scale(1.1);
+        }
+
+        .no-btn {
+            background: #ccc;
+            color: #666;
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        .no-btn span {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* Navigation dots */
+        .nav-dots {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #ff4d6d;
+            transform: scale(1.3);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(20deg); }
+        }
+
+        @keyframes unfold {
+            0% { transform: translate(-50%, -50%) scale(0.1); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .valentine-text {
+                font-size: 2.5rem;
+            }
+            
+            .valentine-emoji {
+                font-size: 3rem;
+            }
+            
+            .game-title {
+                font-size: 2rem;
+            }
+            
+            .question-text {
+                font-size: 2rem;
+            }
+            
+            .yes-btn, .no-btn {
+                padding: 15px 40px;
+                font-size: 1.5rem;
+            }
+            
+            .letter {
+                width: 90vw;
+                padding: 20px;
+            }
+            
+            .envelope {
+                width: 250px;
+                height: 170px;
+            }
+            
+            .envelope:before {
+                border-width: 85px 125px 0 125px;
+            }
+            
+            .envelope:after {
+                border-width: 0 125px 85px 125px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .valentine-text {
+                font-size: 1.8rem;
+            }
+            
+            .valentine-emoji {
+                font-size: 2.5rem;
+            }
+            
+            .game-title {
+                font-size: 1.8rem;
+            }
+            
+            .question-text {
+                font-size: 1.5rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .yes-btn, .no-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Valentine Greeting -->
+    <div class="page active" id="page1">
+        <h1 class="valentine-text">Happy Valentine's Day <span class="valentine-emoji">❤️</span> <span class="valentine-emoji">🥰</span></h1>
+        <button class="next-btn" onclick="nextPage(2)">Let's Play <i class="fas fa-heart"></i></button>
+    </div>
+
+    <!-- Page 2: Tic Tac Toe Game -->
+    <div class="page" id="page2">
+        <h1 class="game-title">Valentine Tic Tac Toe <i class="fas fa-gamepad"></i></h1>
+        <div class="game-container">
+            <div class="game-info" id="gameStatus">X's Turn</div>
+            <div class="board" id="gameBoard">
+                <!-- Cells will be generated by JavaScript -->
+            </div>
+            <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+        </div>
+        <button class="next-btn" onclick="nextPage(3)">Next <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- Page 3: Love Letter -->
+    <div class="page" id="page3">
+        <h1 class="game-title">A Special Letter <i class="fas fa-envelope"></i></h1>
+        <div class="letter-container">
+            <div class="envelope" onclick="openLetter()">
+                <div class="letter" id="loveLetter">
+                    <div class="letter-content">
+                        <p>My dear valentine Sragvi,</p>
+                        <p>Everyday my love goes stronger for you. You bring so much light and happiness into my life. Your kindness your beauty and your support all makes me feel soo incredibly lucky to have you by my side.</p>
+                        <p>Ever since I met u I'm falling for u more and more. Whenever I see ur eyes and you, I melt. Talking to you is the best part of the day. You are someone which I like to dream about every second.</p>
+                        <p>I know tum mujhe accept ni karogi but tb bhi main yeh hopes k sth likh raha hun ki agar aaj tum humein accept karlo toh din aaj hum dono k special ho jyega shyd prr accept na bhi karogi toh koi baat ni I will wait for you always and i never felt this love feelings in my past experience but now I think I'm feeling that every seconds and minutes for u only...</p>
+                        <p>I'm just expressing my feelings to u...anyways Happy Valentine's Day😁❤️✨</p>
+                        <div class="letter-signature">With all my love ❤️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="next-btn" onclick="nextPage(4)">Next <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- Page 4: Final Question -->
+    <div class="page" id="page4">
+        <div class="question-container">
+            <h1 class="question-text">Will you be my Valentine? <i class="fas fa-heart"></i></h1>
+            <div class="buttons-container">
+                <button class="yes-btn" onclick="yesResponse()">YES!</button>
+                <button class="no-btn" id="noButton">
+                    <span>Not clickable! 😉</span>
+                    NO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation dots -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="goToPage(1)"></div>
+        <div class="dot" onclick="goToPage(2)"></div>
+        <div class="dot" onclick="goToPage(3)"></div>
+        <div class="dot" onclick="goToPage(4)"></div>
+    </div>
+
+    <script>
+        // Current page management
+        let currentPage = 1;
+        
+        // Initialize decorative elements
+        function createHeartsAndBalloons() {
+            const body = document.body;
+            
+            // Create floating hearts
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.top = `${Math.random() * 100}vh`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                body.appendChild(heart);
+            }
+            
+            // Create balloons
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = `${Math.random() * 100}vw`;
+                balloon.style.animationDelay = `${Math.random() * 8}s`;
+                body.appendChild(balloon);
+            }
+        }
+
+        // Cursor sparkles and hearts
+        document.addEventListener('mousemove', (e) => {
+            // Remove old sparkles after a while
+            const oldSparkles = document.querySelectorAll('.cursor-sparkle');
+            oldSparkles.forEach(sparkle => {
+                if (Date.now() - sparkle.dataset.created > 1000) {
+                    sparkle.remove();
+                }
+            });
+            
+            // Create new sparkle
+            const sparkle = document.createElement('div');
+            sparkle.className = 'cursor-sparkle';
+            sparkle.style.left = `${e.clientX + (Math.random() * 40 - 20)}px`;
+            sparkle.style.top = `${e.clientY + (Math.random() * 40 - 20)}px`;
+            
+            // Random emoji
+            const emojis = ['✨', '❤️', '💖', '💕', '💓', '💗', '💘', '💝'];
+            sparkle.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            sparkle.dataset.created = Date.now();
+            
+            // Random size
+            sparkle.style.fontSize = `${Math.random() * 20 + 10}px`;
+            
+            document.body.appendChild(sparkle);
+        });
+
+        // Page navigation
+        function nextPage(pageNum) {
+            if (pageNum < 1 || pageNum > 4) return;
+            
+            // Update current page
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            document.querySelectorAll('.dot')[currentPage-1].classList.remove('active');
+            
+            currentPage = pageNum;
+            
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            document.querySelectorAll('.dot')[currentPage-1].classList.add('active');
+            
+            // Initialize tic tac toe on page 2
+            if (pageNum === 2 && !gameInitialized) {
+                initializeTicTacToe();
+            }
+        }
+        
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > 4) return;
+            nextPage(pageNum);
+        }
+
+        // Love letter functionality
+        function openLetter() {
+            const letter = document.getElementById('loveLetter');
+            letter.classList.add('active');
+            
+            // Close letter when clicking outside
+            setTimeout(() => {
+                document.addEventListener('click', function closeLetter(e) {
+                    if (!letter.contains(e.target) && !e.target.classList.contains('envelope')) {
+                        letter.classList.remove('active');
+                        document.removeEventListener('click', closeLetter);
+                    }
+                });
+            }, 100);
+        }
+
+        // Tic Tac Toe game logic
+        let gameInitialized = false;
+        let currentPlayer = 'X';
+        let gameBoard = ['', '', '', '', '', '', '', '', ''];
+        let gameActive = true;
+        
+        function initializeTicTacToe() {
+            gameInitialized = true;
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.dataset.index = i;
+                cell.addEventListener('click', () => cellClicked(i));
+                board.appendChild(cell);
+            }
+            
+            resetGame();
+        }
+        
+        function cellClicked(index) {
+            if (!gameActive || gameBoard[index] !== '') return;
+            
+            gameBoard[index] = currentPlayer;
+            const cell = document.querySelector(`.cell[data-index="${index}"]`);
+            cell.textContent = currentPlayer;
+            cell.classList.add(currentPlayer.toLowerCase());
+            
+            if (checkWinner()) {
+                document.getElementById('gameStatus').textContent = `${currentPlayer} Wins! ❤️`;
+                gameActive = false;
+                return;
+            }
+            
+            if (gameBoard.every(cell => cell !== '')) {
+                document.getElementById('gameStatus').textContent = "It's a Draw! 💕";
+                gameActive = false;
+                return;
+            }
+            
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            document.getElementById('gameStatus').textContent = `${currentPlayer}'s Turn`;
+        }
+        
+        function checkWinner() {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+                [0, 4, 8], [2, 4, 6] // diagonals
+            ];
+            
+            return winPatterns.some(pattern => {
+                const [a, b, c] = pattern;
+                return gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c];
+            });
+        }
+        
+        function resetGame() {
+            gameBoard = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            
+            document.getElementById('gameStatus').textContent = "X's Turn";
+            
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.classList.remove('x', 'o');
+            });
+        }
+
+        // Final page functionality
+        function yesResponse() {
+            const questionContainer = document.querySelector('.question-container');
+            questionContainer.innerHTML = `
+                <h1 class="question-text">Yay! You made me the happiest! 💖🎉</h1>
+                <div style="font-size: 3rem; margin: 30px 0;">❤️🥰💕🎊</div>
+                <p style="font-size: 1.5rem; color: #800f2f;">This will be the best Valentine's Day ever!</p>
+            `;
+            
+            // Add celebration effects
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.top = `${Math.random() * 100}vh`;
+                    heart.style.animationDelay = `${Math.random() * 5}s`;
+                    heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    heart.style.zIndex = '9999';
+                    document.body.appendChild(heart);
+                    
+                    // Remove after animation
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100);
+            }
+        }
+
+        // Make No button move away from cursor
+        document.addEventListener('mousemove', (e) => {
+            const noButton = document.getElementById('noButton');
+            if (!noButton) return;
+            
+            const rect = noButton.getBoundingClientRect();
+            const buttonCenterX = rect.left + rect.width / 2;
+            const buttonCenterY = rect.top + rect.height / 2;
+            
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - buttonCenterX, 2) + 
+                Math.pow(e.clientY - buttonCenterY, 2)
+            );
+            
+            // If cursor is close to the button, move it away
+            if (distance < 100) {
+                const maxMove = 50;
+                const moveX = (e.clientX < buttonCenterX ? 1 : -1) * maxMove;
+                const moveY = (e.clientY < buttonCenterY ? 1 : -1) * maxMove;
+                
+                noButton.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                
+                // Reset after a short time
+                setTimeout(() => {
+                    noButton.style.transform = 'translate(0, 0)';
+                }, 300);
+            }
+        });
+
+        // Initialize everything when page loads
+        window.onload = function() {
+            createHeartsAndBalloons();
+            
+            // Add click sound for buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Create a subtle click effect
+                    button.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        button.style.transform = '';
+                    }, 150);
+                });
+            });
+        };
+    </script>
+</body>
+</html>
